@@ -214,7 +214,7 @@ test('roster creates, consolidated edit sets defaults, withdrawal/reactivation a
     name: 'Pouch identifier',
     exact: true,
   });
-  await expect(pouch.getByRole('link', { name: 'Print 2 × 2 label', exact: true })).toBeVisible();
+  await expect(pouch.getByRole('link', { name: 'Print label', exact: true })).toBeVisible();
   expect((await state(page)).students.find((x) => x.id === s.id)!.token).toBe(s.token);
   await pouch.getByRole('button', { name: 'Done', exact: true }).click();
   await page.getByRole('button', { name: 'Progress', exact: true }).click();

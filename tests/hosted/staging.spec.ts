@@ -69,8 +69,8 @@ test('hosted staff screens, profile readback and existing pouch identity work at
   ).toBeVisible();
   await expect(page.locator('.pouch-print-label')).toContainText(student.name);
   const label = await page.locator('.pouch-print-label').boundingBox();
-  expect(label?.width).toBeCloseTo(192, 0);
-  expect(label?.height).toBeCloseTo(192, 0);
+  expect(label?.width).toBeCloseTo(240, 0);
+  expect(label?.height).toBeCloseTo(240, 0);
   await page.goto('/?view=reports');
   await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
 });

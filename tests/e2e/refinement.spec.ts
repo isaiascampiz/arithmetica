@@ -176,13 +176,13 @@ test('name reception, stable student pouch labels and exact 2-inch printing work
   await expect(pouch.getByText(token, { exact: true })).toHaveCount(0);
   await expect(pouch.getByText('Reissue QR identifier', { exact: true })).toHaveCount(0);
   const popup = page.waitForEvent('popup');
-  await pouch.getByRole('link', { name: 'Print 2 × 2 label', exact: true }).click();
+  await pouch.getByRole('link', { name: 'Print label', exact: true }).click();
   const print = await popup;
   await print.waitForLoadState();
   await print.emulateMedia({ media: 'print' });
   const box = await print.locator('.pouch-print-label').boundingBox();
-  expect(box!.width).toBe(192);
-  expect(box!.height).toBe(192);
+  expect(box!.width).toBe(240);
+  expect(box!.height).toBe(240);
   await print.screenshot({ path: 'test-results/arithmetica-pouch-print.png' });
   await print.close();
   await page.goto('/reception');

@@ -28,3 +28,6 @@ coverage/
 *.tsv
 *.bak
 *.dpapi
+
+# Official Kumon logo is licensed branding; keep it out of the public repository.
+public/brand/

@@ -1,0 +1,157 @@
+@font-face {
+  font-family: 'Andika';
+  src: url('/fonts/andika-regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Andika';
+  src: url('/fonts/andika-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: block;
+}
+/* 2.5 × 2.5 in label. Always black on white: it is printed, never themed. */
+.pouch-label {
+  box-sizing: border-box;
+  width: 2.5in;
+  height: 2.5in;
+  padding: 0.12in 0.14in 0.1in;
+  border: 1.5pt solid #000;
+  border-radius: 0.14in;
+  background: #fff;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Andika', 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+}
+.pouch-label header {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 0.3in;
+}
+.pouch-label-logo {
+  height: 0.28in;
+  width: auto;
+}
+.pouch-label-wordmark {
+  font-size: 12pt;
+  letter-spacing: 0.06em;
+}
+.pouch-label-city {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.pouch-label-qr {
+  width: 1.45in;
+  height: 1.45in;
+}
+.pouch-label-name {
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.15;
+}
+.pouch-label-name strong {
+  font-weight: 700;
+}
+
+/* Single-label page. */
+.pouch-print-page {
+  display: grid;
+  place-content: center;
+  min-height: 100dvh;
+  gap: 32px;
+  padding: 32px;
+}
+.pouch-print-tools {
+  text-align: center;
+}
+.pouch-print-tools p {
+  margin: 12px 0 20px;
+  color: var(--muted);
+}
+.pouch-print-label {
+  width: 2.5in;
+  height: 2.5in;
+  margin: auto;
+}
+
+/* Settings → Pouch labels. */
+.pouch-settings-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-block: 24px;
+}
+.pouch-settings-preview .muted {
+  max-width: 36ch;
+  text-align: center;
+  margin: 0;
+}
+.pouch-settings-note {
+  margin: 16px 0 0;
+}
+
+/* Bulk sheets: invisible on screen, 12 labels per US Letter page when printed. */
+.pouch-sheet-root {
+  display: none;
+}
+.pouch-sheet-page {
+  box-sizing: border-box;
+  width: 8.5in;
+  height: 11in;
+  padding: 0.5in;
+  display: grid;
+  grid-template-columns: repeat(3, 2.5in);
+  grid-template-rows: repeat(4, 2.5in);
+  align-content: start;
+  break-after: page;
+}
+.pouch-sheet-page:last-child {
+  break-after: auto;
+}
+.pouch-sheet-cell {
+  box-sizing: border-box;
+  width: 2.5in;
+  height: 2.5in;
+  outline: 0.5pt dashed #777;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .pouch-print-page {
+    display: block;
+    padding: 0;
+    min-height: 0;
+  }
+  .pouch-print-tools {
+    display: none;
+  }
+  .pouch-print-label {
+    margin: 0;
+    break-inside: avoid;
+  }
+  body:has(.pouch-sheet-root) > :not(.pouch-sheet-root) {
+    display: none !important;
+  }
+  /* The sheet is mounted only while printing from Settings, so other pages are unaffected. */
+  .pouch-sheet-root {
+    display: block;
+  }
+  .pouch-sheet-root,
+  .pouch-sheet-root * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

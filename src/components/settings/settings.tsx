@@ -1,6 +1,14 @@
 'use client';
 import { useState } from 'react';
-import { Building2, SquareUserRound, ShieldCheck, SlidersHorizontal, Plus, X } from 'lucide-react';
+import {
+  Building2,
+  SquareUserRound,
+  ShieldCheck,
+  SlidersHorizontal,
+  Plus,
+  QrCode,
+  X,
+} from 'lucide-react';
 import type { Snapshot } from '@/lib/model';
 import type { V2Command } from '@/lib/v2-domain';
 import type { Subject } from '@/lib/v2-model';
@@ -11,6 +19,7 @@ import { ThemeControl, AccentControl } from '@/components/ui/theme';
 import { InfoTip, SettingRow, Switch } from '@/components/ui/ui-primitives';
 import { AccountSettings } from './account-settings';
 import { RosterImport } from '@/components/students/roster-import';
+import { PouchLabelsSettings } from '@/components/pouch/pouch-labels-settings';
 import './settings.css';
 type Props = {
   db: Snapshot;
@@ -68,6 +77,7 @@ export function SettingsWorkspace({
           <nav aria-label="Settings sections">
             {nav('general', 'General', SlidersHorizontal)}
             {nav('center', 'Center details', Building2)}
+            {nav('pouch', 'Pouch labels', QrCode)}
           </nav>
           <p className="settings-nav-label account-section-label">ACCOUNT</p>
           <nav aria-label="Account settings">
@@ -85,6 +95,7 @@ export function SettingsWorkspace({
             {
               general: 'General',
               center: 'Center details',
+              pouch: 'Pouch labels',
               account: 'Account',
               privacy: 'Data and privacy',
             }[section]
@@ -219,6 +230,7 @@ export function SettingsWorkspace({
             )}
           </>
         )}
+        {section === 'pouch' && <PouchLabelsSettings db={db} />}
         {section === 'account' && <AccountSettings staff={db.staff} />}
         {section === 'privacy' && (
           <div className="settings-row-group">

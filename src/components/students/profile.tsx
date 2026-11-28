@@ -132,7 +132,7 @@ export function StudentProfile({
                     rel="noopener noreferrer"
                   >
                     <Printer size={17} />
-                    Print 2 × 2 label
+                    Print label
                   </a>
                 </>
               }

@@ -1,19 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import QRCode from 'qrcode';
 import type { Snapshot, Student } from '@/lib/model';
 import { request } from '@/lib/client';
-import { centerName } from '@/lib/brand';
-import { PrintButton } from './print-button';
+import { LABEL_QR_OPTIONS } from '@/lib/pouch-label';
+import { SingleLabel } from './single-label';
 
 /** Public static shell; label contents are fetched only through the staff-authorized API. */
 export function StaticPouch() {
-  const [label, setLabel] = useState<{
-    student: Student;
-    qr: string;
-    center: string;
-  } | null>(null);
+  const [label, setLabel] = useState<{ student: Student; qr: string } | null>(null);
   const [error, setError] = useState('');
   useEffect(() => {
     let active = true;
@@ -30,17 +25,8 @@ export function StaticPouch() {
       .then(async (db) => {
         const student = db.students.find((item) => item.id === decodeURIComponent(id));
         if (!student) throw new Error('Student not found.');
-        const qr = await QRCode.toDataURL(student.token, {
-          width: 440,
-          margin: 4,
-          errorCorrectionLevel: 'M',
-        });
-        if (active)
-          setLabel({
-            student,
-            qr,
-            center: centerName(db.operations!.center.name),
-          });
+        const qr = await QRCode.toDataURL(student.token, LABEL_QR_OPTIONS);
+        if (active) setLabel({ student, qr });
       })
       .catch((failure: Error) => {
         if (active) setError(failure.message);
@@ -56,24 +42,5 @@ export function StaticPouch() {
         <p role={error ? 'alert' : 'status'}>{error || 'Loading pouch label…'}</p>
       </main>
     );
-  return (
-    <main className="pouch-print-page">
-      <div className="pouch-print-tools">
-        <h1>Pouch label</h1>
-        <p>2 × 2 inches · print at 100% scale</p>
-        <PrintButton />
-      </div>
-      <article className="pouch-print-label">
-        <Image
-          src={label.qr}
-          alt={'Pouch QR for ' + label.student.name}
-          width={140}
-          height={140}
-          unoptimized
-        />
-        <strong>{label.student.name}</strong>
-        <span>{label.center}</span>
-      </article>
-    </main>
-  );
+  return <SingleLabel student={label.student} qr={label.qr} />;
 }
